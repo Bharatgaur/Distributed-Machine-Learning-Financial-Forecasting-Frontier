@@ -1,0 +1,137 @@
+[0.001s][warning][os,container] Cgroup memory controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+[0.001s][warning][os,container] Cgroup cpu controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+[0.001s][warning][os,container] Cgroup memory controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+[0.001s][warning][os,container] Cgroup cpu controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/19 17:34:08 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/19 17:34:10 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+[Stage 0:>                                                          (0 + 1) / 1][Stage 0:===========================================================(1 + 0) / 1]                                                                                [Stage 2:===========================================================(1 + 0) / 1]                                                                                26/12/19 17:34:22 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors
+[Stage 8:>                                                          (0 + 1) / 1]                                                                                26/12/19 17:34:28 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.VectorBLAS
+26/12/19 17:34:55 WARN BlockManager: Block rdd_381_0 already exists on this machine; not re-adding it
+26/12/19 17:35:03 WARN DAGScheduler: Broadcasting large task binary with size 1146.5 KiB
+26/12/19 17:35:04 WARN DAGScheduler: Broadcasting large task binary with size 1446.8 KiB
+26/12/19 17:35:11 WARN DAGScheduler: Broadcasting large task binary with size 1077.5 KiB
+26/12/19 17:35:12 WARN DAGScheduler: Broadcasting large task binary with size 1535.3 KiB
+26/12/19 17:35:13 WARN DAGScheduler: Broadcasting large task binary with size 2.0 MiB
+26/12/19 17:35:14 WARN DAGScheduler: Broadcasting large task binary with size 2.6 MiB
+26/12/19 17:35:15 WARN DAGScheduler: Broadcasting large task binary with size 1681.1 KiB
+26/12/19 17:35:20 WARN DAGScheduler: Broadcasting large task binary with size 1060.9 KiB
+26/12/19 17:35:21 WARN DAGScheduler: Broadcasting large task binary with size 1344.5 KiB
+26/12/19 17:35:26 WARN DAGScheduler: Broadcasting large task binary with size 1091.1 KiB
+26/12/19 17:35:27 WARN DAGScheduler: Broadcasting large task binary with size 1551.3 KiB
+26/12/19 17:35:28 WARN DAGScheduler: Broadcasting large task binary with size 2.0 MiB
+26/12/19 17:35:28 WARN DAGScheduler: Broadcasting large task binary with size 2.6 MiB
+26/12/19 17:35:29 WARN DAGScheduler: Broadcasting large task binary with size 1694.8 KiB
+26/12/19 17:35:34 WARN DAGScheduler: Broadcasting large task binary with size 1097.6 KiB
+26/12/19 17:35:35 WARN DAGScheduler: Broadcasting large task binary with size 1395.9 KiB
+26/12/19 17:35:40 WARN DAGScheduler: Broadcasting large task binary with size 1121.4 KiB
+26/12/19 17:35:41 WARN DAGScheduler: Broadcasting large task binary with size 1601.7 KiB
+26/12/19 17:35:41 WARN DAGScheduler: Broadcasting large task binary with size 2.1 MiB
+26/12/19 17:35:42 WARN DAGScheduler: Broadcasting large task binary with size 2.7 MiB
+26/12/19 17:35:43 WARN DAGScheduler: Broadcasting large task binary with size 1726.0 KiB
+[Stage 602:>                                                        (0 + 1) / 1]                                                                                [Stage 611:>                                                        (0 + 1) / 1]                                                                                ✓ Train: 3662 rows  |  Test: 859 rows
+
+[1/3] Training Logistic Regression…
+
+==================================================
+  Logistic Regression RESULTS
+==================================================
+  Accuracy  : 0.8778  (87.78%)
+  Precision : 0.8493
+  Recall    : 0.8778
+  F1-Score  : 0.8453
+  ROC-AUC   : 0.6879
+  PR-AUC    : 0.3126
+  Subscribers (class 1) at 0.5: precision 0.5862  recall 0.1545  F1 0.2446
+  Majority-class baseline accuracy: 0.8719
+==================================================
+
+  Confusion Matrix (LR):
++-----+----------+-----+
+|label|prediction|count|
++-----+----------+-----+
+|  0.0|       0.0|  737|
+|  0.0|       1.0|   12|
+|  1.0|       0.0|   93|
+|  1.0|       1.0|   17|
++-----+----------+-----+
+
+✓ LR model saved
+
+[2/3] Training Decision Tree…
+
+==================================================
+  Decision Tree RESULTS
+==================================================
+  Accuracy  : 0.8813  (88.13%)
+  Precision : 0.8592
+  Recall    : 0.8813
+  F1-Score  : 0.8464
+  ROC-AUC   : 0.5786
+  PR-AUC    : 0.3346
+  Subscribers (class 1) at 0.5: precision 0.6667  recall 0.1455  F1 0.2388
+  Majority-class baseline accuracy: 0.8719
+==================================================
+
+  Top 10 Feature Importances (Decision Tree):
+    #1  feature[ 40]  importance=0.3086
+    #2  feature[ 45]  importance=0.1020
+    #3  feature[ 50]  importance=0.0658
+    #4  feature[ 46]  importance=0.0561
+    #5  feature[ 33]  importance=0.0544
+    #6  feature[ 49]  importance=0.0410
+    #7  feature[ 51]  importance=0.0343
+    #8  feature[ 35]  importance=0.0306
+    #9  feature[ 47]  importance=0.0261
+    #10  feature[  2]  importance=0.0259
+✓ DT model saved
+
+[3/3] Training Random Forest (with CrossValidator tuning)…
+  Running 3-fold cross-validation (12 fits)… this may take ~2 minutes
+  Best params → numTrees=100, maxDepth=5
+
+==================================================
+  Random Forest (Best) RESULTS
+==================================================
+  Accuracy  : 0.8719  (87.19%)
+  Precision : 0.8305
+  Recall    : 0.8719
+  F1-Score  : 0.8280
+  ROC-AUC   : 0.6962
+  PR-AUC    : 0.3431
+  Subscribers (class 1) at 0.5: precision 0.5000  recall 0.0727  F1 0.1270
+  Majority-class baseline accuracy: 0.8719
+==================================================
+
+  Top 10 Feature Importances (Random Forest):
+    #1  feature[ 40]  importance=0.2014
+    #2  feature[ 45]  importance=0.0760
+    #3  feature[ 48]  importance=0.0609
+    #4  feature[ 50]  importance=0.0529
+    #5  feature[ 49]  importance=0.0485
+    #6  feature[ 38]  importance=0.0417
+    #7  feature[ 33]  importance=0.0370
+    #8  feature[ 55]  importance=0.0357
+    #9  feature[ 46]  importance=0.0335
+    #10  feature[ 53]  importance=0.0317
+✓ RF model saved
+
+======================================================================
+  MODEL COMPARISON SUMMARY
+======================================================================
+  Model                           Accuracy  Precision   Recall       F1      AUC
+----------------------------------------------------------------------
+  Logistic Regression               0.8778     0.8493   0.8778   0.8453   0.6879
+  Decision Tree                     0.8813     0.8592   0.8813   0.8464   0.5786
+  Random Forest (Best)              0.8719     0.8305   0.8719   0.8280   0.6962
+======================================================================
+
+  🏆 BEST MODEL: Random Forest (Best) (AUC = 0.6962)
+✓ Results saved → docs/model_results.json
+
+--- Threshold Analysis (Random Forest @ threshold=0.3) ---
+  Threshold=0.3 → Precision=0.6452  Recall=0.1818  F1=0.2837
+  Confusion: TP=20  FP=11  TN=738  FN=90
+
+✓ MODEL TRAINING COMPLETE

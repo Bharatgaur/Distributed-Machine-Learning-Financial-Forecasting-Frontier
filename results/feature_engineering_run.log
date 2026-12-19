@@ -1,0 +1,48 @@
+[0.001s][warning][os,container] Cgroup memory controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+[0.001s][warning][os,container] Cgroup cpu controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+[0.001s][warning][os,container] Cgroup memory controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+[0.001s][warning][os,container] Cgroup cpu controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/19 17:33:13 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/19 17:33:14 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 1) / 1][Stage 1:===========================================================(1 + 0) / 1]                                                                                26/12/19 17:33:29 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors
+[Stage 22:>                                                         (0 + 1) / 1]                                                                                [Stage 28:>                                                         (0 + 1) / 1]                                                                                26/12/19 17:33:45 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[Stage 52:>                                                         (0 + 1) / 1]                                                                                [Stage 63:>                                                         (0 + 1) / 1]                                                                                ✓ Loaded 4521 rows
+  Replaced 'unknown' in 'job' with mode: 'management'
+  Replaced 'unknown' in 'education' with mode: 'secondary'
+  Replaced 'unknown' in 'contact' with mode: 'cellular'
+  Replaced 'unknown' in 'poutcome' with mode: 'unknown'
+✓ pdays processed, 'was_contacted_before' flag created
+✓ 6 new features created
++---------------+---------------+-----------------+------------+------+------------+
+|balance_per_age|is_high_balance|contact_intensity|is_long_call|season|has_any_loan|
++---------------+---------------+-----------------+------------+------+------------+
+|          59.57|              1|                1|           0|autumn|           0|
+|         145.12|              1|                5|           0|spring|           1|
+|          38.57|              1|                2|           0|spring|           1|
++---------------+---------------+-----------------+------------+------+------------+
+only showing top 3 rows
+
+✓ Target encoded  |  yes=521
+✓ Fitting feature pipeline…
+✓ Pipeline fitted and applied
++-----+--------------------+
+|label|            features|
++-----+--------------------+
+|  1.0|[-0.5408722156001...|
+|  0.0|[-0.5408722156001...|
+|  0.0|[-0.5408722156001...|
+|  0.0|[-0.5408722156001...|
+|  1.0|[-0.5408722156001...|
++-----+--------------------+
+only showing top 5 rows
+
+  Feature vector size: 56
+
+✓ Split complete
+  Train: 3662 rows
+  Test : 859 rows
+✓ train.parquet, test.parquet, and feature_pipeline_model saved
+
+✓ FEATURE ENGINEERING COMPLETE

@@ -144,8 +144,9 @@ encoder = OneHotEncoder(
 # =============================================================================
 # 8. NUMERICAL FEATURES
 # =============================================================================
+# NOTE: duration is NOT used as a feature. It is known only after the call (target leakage).
 numerical_cols = [
-    "age", "balance", "duration", "campaign",
+    "age", "balance", "campaign",
     "pdays", "previous", "day",
     "balance_per_age", "contact_intensity"
 ]
@@ -159,7 +160,7 @@ numerical_cols = [
 all_feature_cols = (
     [f"{c}_ohe" for c in categorical_cols] +
     numerical_cols +
-    ["was_contacted_before", "is_high_balance", "is_long_call", "has_any_loan"]
+    ["was_contacted_before", "is_high_balance", "has_any_loan"]
 )
 
 assembler = VectorAssembler(
@@ -185,8 +186,12 @@ scaler = StandardScaler(
 pipeline = Pipeline(stages=indexers + [encoder, assembler, scaler])
 
 print("✓ Fitting feature pipeline…")
-pipeline_model = pipeline.fit(df)
-df_final = pipeline_model.transform(df)
+# Split FIRST, then fit the pipeline on train only (scaler and encoders never see test rows).
+train_raw, test_raw = df.randomSplit([0.8, 0.2], seed=42)
+pipeline_model = pipeline.fit(train_raw)
+train_df = pipeline_model.transform(train_raw)
+test_df = pipeline_model.transform(test_raw)
+df_final = train_df
 print("✓ Pipeline fitted and applied")
 
 # Preview
@@ -198,7 +203,7 @@ print(f"  Feature vector size: {df_final.select('features').first()[0].size}")
 # =============================================================================
 # 80% train, 20% test — stratified not natively supported in PySpark,
 # but random split is standard practice
-train_df, test_df = df_final.randomSplit([0.8, 0.2], seed=42)
+# (the split was done above, before the pipeline was fitted)
 
 print(f"\n✓ Split complete")
 print(f"  Train: {train_df.count()} rows")

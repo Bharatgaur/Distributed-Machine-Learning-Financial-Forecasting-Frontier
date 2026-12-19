@@ -47,15 +47,23 @@ print(f"✓ Train: {train_df.count()} rows  |  Test: {test_df.count()} rows")
 # MulticlassClassificationEvaluator → Accuracy, Precision, Recall, F1
 
 binary_eval = BinaryClassificationEvaluator(
-    labelCol="label", rawPredictionCol="rawPrediction",
+    labelCol="label", rawPredictionCol="probability",  # not rawPrediction: for trees it holds leaf counts
     metricName="areaUnderROC"
 )
 
-def multi_eval(metric):
-    return MulticlassClassificationEvaluator(
+pr_eval = BinaryClassificationEvaluator(
+    labelCol="label", rawPredictionCol="probability",
+    metricName="areaUnderPR"
+)
+
+def multi_eval(metric, label=None):
+    ev = MulticlassClassificationEvaluator(
         labelCol="label", predictionCol="prediction",
         metricName=metric
     )
+    if label is not None:
+        ev = ev.setMetricLabel(label)
+    return ev
 
 def evaluate_model(predictions, model_name):
     """Compute all five metrics for a set of predictions."""
@@ -64,6 +72,11 @@ def evaluate_model(predictions, model_name):
     precision = multi_eval("weightedPrecision").evaluate(predictions)
     recall    = multi_eval("weightedRecall").evaluate(predictions)
     f1        = multi_eval("f1").evaluate(predictions)
+    auc_pr    = pr_eval.evaluate(predictions)
+    s_prec    = multi_eval("precisionByLabel", 1.0).evaluate(predictions)
+    s_rec     = multi_eval("recallByLabel", 1.0).evaluate(predictions)
+    s_f1      = multi_eval("fMeasureByLabel", 1.0).evaluate(predictions)
+    baseline  = predictions.filter("label = 0").count() / predictions.count()
 
     print(f"\n{'='*50}")
     print(f"  {model_name} RESULTS")
@@ -73,6 +86,9 @@ def evaluate_model(predictions, model_name):
     print(f"  Recall    : {recall:.4f}")
     print(f"  F1-Score  : {f1:.4f}")
     print(f"  ROC-AUC   : {auc:.4f}")
+    print(f"  PR-AUC    : {auc_pr:.4f}")
+    print(f"  Subscribers (class 1) at 0.5: precision {s_prec:.4f}  recall {s_rec:.4f}  F1 {s_f1:.4f}")
+    print(f"  Majority-class baseline accuracy: {baseline:.4f}")
     print(f"{'='*50}")
 
     return {
@@ -81,7 +97,12 @@ def evaluate_model(predictions, model_name):
         "precision": round(precision, 4),
         "recall":    round(recall,    4),
         "f1":        round(f1,        4),
-        "auc":       round(auc,       4)
+        "auc":       round(auc,       4),
+        "auc_pr":    round(auc_pr,    4),
+        "subscriber_precision": round(s_prec, 4),
+        "subscriber_recall":    round(s_rec,  4),
+        "subscriber_f1":        round(s_f1,   4),
+        "majority_baseline":    round(baseline, 4)
     }
 
 results = []   # collect all model metrics for final comparison
